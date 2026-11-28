@@ -1,59 +1,43 @@
 <div align="center">
 
-# PRANJALI SANTANI
+<!-- 01 / PROFILE INTRODUCTION -->
+<img src="./assets/hero-dossier.svg" alt="Pranjali Santani — Avengers Initiative Personnel Dossier" width="100%" />
 
-### Building my engineering world.
+<!-- [ MINI CHARACTERS STRIP ] -->
+<img src="./assets/mini-characters.svg" alt="Mini Characters & Collectibles" width="100%" />
 
-`CSE` · `SOFTWARE ENGINEERING` · `AI/ML` &nbsp;|&nbsp; **LEARN → BUILD → BREAK → UNDERSTAND → SHIP**
+<!-- 02 / THE CURIOSITY FILE -->
+<img src="./assets/curiosity-file.svg" alt="The Curiosity File — Ever wondered what happens behind the screen when everything just works?" width="100%" />
 
-<br/>
+<!-- 03 / ARC REACTOR ARSENAL -->
+<img src="./assets/arc-reactor-arsenal.svg" alt="Arc Reactor Arsenal — 13 Technologies" width="100%" />
 
-<img src="./assets/hero-banner.svg" alt="Pranjali Santani — Building my engineering world" width="840" />
+<!-- 04 / FEATURED ENGINEERING PROJECTS -->
+<img src="./assets/missions-header.svg" alt="Featured Engineering Projects — Missions worth sharing" width="100%" />
 
-</div>
+<a href="https://github.com/pranjalisantani/shree-lakshmi-dham"><img src="./assets/mission-01-mahalaxmi.svg" alt="Mission 01: Mahalaxmi Virtual Aarti Room" width="100%" /></a>
 
-<br/>
+<a href="https://github.com/pranjalisantani/SPARVYOM"><img src="./assets/mission-02-sparvyom.svg" alt="Mission 02: SPARVYOM" width="100%" /></a>
 
-### Currently Building
+<a href="https://the-glitched-campus2.vercel.app/"><img src="./assets/mission-03-glitched-campus.svg" alt="Mission 03: The Glitched Campus" width="100%" /></a>
 
-- **Software Engineering** — Modular architecture, clean patterns, and responsive interfaces.
-- **AI / ML** — Applied models, anomaly detection, and intelligent tools.
-- **Systems & Foundations** — Software fundamentals, performance, memory, and architecture trade-offs.
-- **DSA** — Algorithmic problem-solving, data structures, and efficiency.
-- **Creative Technology** — Interactive graphics, 3D web experiences, and kinetic UI.
+<a href="https://github.com/pranjalisantani/the_glitched_campus"><img src="./assets/btn-tgc-source.svg" alt="View Source Code — The Glitched Campus" width="49%" /></a><a href="https://the-glitched-campus2.vercel.app/"><img src="./assets/btn-tgc-demo.svg" alt="Launch Live Demo — The Glitched Campus" width="49%" /></a>
 
-<br/>
+<a href="https://github.com/pranjalisantani"><img src="./assets/missions-footer.svg" alt="Explore all repositories on GitHub @pranjalisantani" width="100%" /></a>
 
-### Selected Work
+<!-- 05 / GITHUB STATISTICS & ACHIEVEMENTS (AUTO-SYNCED) -->
+<img src="./assets/mission-record.svg" alt="Mission Record — Verified GitHub Intelligence, Language Matrix & Build Milestones" width="100%" />
 
-- **[`acm-2026-digital-experience`](https://github.com/pranjalisantani/acm-2026-digital-experience)** — Modern, interactive chapter web presence exploring frontend structure and responsive design. `TypeScript`
-- **[`acm-student-chapter`](https://github.com/pranjalisantani/acm-student-chapter)** — Interactive student chapter portal exploring Three.js web graphics and community UI. `JavaScript`
-- **[`CodeRush2.0_PromptArchitects`](https://github.com/pranjalisantani/CodeRush2.0_PromptArchitects)** — AI-powered civic intelligence & public safety platform concept for smart cities. *(Team PromptArchitects, CodeRush 2.0 Global Hackathon. Fork provenance preserved)*
-- **[`Data_Driven_Water_Quality_Surveilance_And_Loss_Detection_System`](https://github.com/pranjalisantani/Data_Driven_Water_Quality_Surveilance_And_Loss_Detection_System)** — IoT & sensor-driven water quality monitoring and anomaly detection. `Python` *(Academic collaborative project. Fork provenance preserved)*
-- **[`SunConnect`](https://github.com/pranjalisantani/SunConnect)** — Clean technology & energy monitoring web concept exploring early web foundations. `HTML/JS` *(Academic team project. Fork provenance preserved)*
+<!-- 06 / CONTRIBUTION ACTIVITY (AUTO-SYNCED) -->
+<img src="./assets/contribution-activity.svg" alt="Contribution Activity — 113 Verified Contributions" width="100%" />
 
-<br/>
+<!-- 07 / CONTACT · COLLABORATION -->
+<img src="./assets/contact-header.svg" alt="Contact & Collaboration — Let's build something extraordinary" width="100%" />
 
-### Contribution Trail 🐍
+<a href="https://github.com/pranjalisantani"><img src="./assets/btn-contact-github.svg" alt="GitHub — github.com/pranjalisantani" width="49%" /></a><a href="mailto:pranjalisantani5@gmail.com"><img src="./assets/btn-contact-email.svg" alt="Email — pranjalisantani5@gmail.com" width="49%" /></a>
 
-<p align="center">
-  <img src="./dist/github-snake.svg" alt="GitHub contribution snake" />
-</p>
+<a href="https://www.linkedin.com/in/pranjali-santani-cse"><img src="./assets/btn-contact-linkedin.svg" alt="LinkedIn — Pranjali Santani" width="49%" /></a><img src="./assets/btn-contact-portfolio.svg" alt="Portfolio / Social — Coming Soon" width="49%" />
 
-<br/>
-
-### AI × Workflow
-
-<p align="center">
-  <img src="./assets/ai-workflow.svg" alt="AI × Workflow" width="840" />
-</p>
-
-AI accelerates exploration and iteration, but true engineering comes from deep understanding and ownership.
-
-<br/>
-
-<div align="center">
-
-*Still building the answer.*
+<img src="./assets/contact-footer.svg" alt="Think Beyond Limits. Engineer What's Next." width="100%" />
 
 </div>
