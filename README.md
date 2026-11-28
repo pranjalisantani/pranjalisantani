@@ -3,9 +3,6 @@
 <!-- 01 / PROFILE INTRODUCTION -->
 <img src="./assets/hero-dossier.svg" alt="Pranjali Santani — Avengers Initiative Personnel Dossier" width="100%" />
 
-<!-- [ MINI CHARACTERS STRIP ] -->
-<img src="./assets/mini-characters.svg" alt="Mini Characters & Collectibles" width="100%" />
-
 <!-- 02 / THE CURIOSITY FILE -->
 <img src="./assets/curiosity-file.svg" alt="The Curiosity File — Ever wondered what happens behind the screen when everything just works?" width="100%" />
 
@@ -30,6 +27,9 @@
 
 <!-- 06 / CONTRIBUTION ACTIVITY (AUTO-SYNCED) -->
 <img src="https://raw.githubusercontent.com/pranjalisantani/pranjalisantani/profile-stats/contribution-activity.svg" alt="Contribution Activity — 113 Verified Contributions" width="100%" />
+
+<!-- [ MINI CHARACTERS STRIP ] -->
+<img src="./assets/mini-characters.svg" alt="Mini Characters & Collectibles" width="100%" />
 
 <!-- 07 / CONTACT · COLLABORATION -->
 <img src="./assets/contact-header.svg" alt="Contact & Collaboration — Let's build something extraordinary" width="100%" />
