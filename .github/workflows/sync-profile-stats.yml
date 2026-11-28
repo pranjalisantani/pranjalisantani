@@ -1,0 +1,42 @@
+name: Sync GitHub Profile Telemetry
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/sync_github_stats.py"
+      - "scripts/svg_kit.py"
+      - ".github/workflows/sync-profile-stats.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync GitHub telemetry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: pranjalisantani
+        run: python scripts/sync_github_stats.py
+      - name: Prepare telemetry assets
+        run: |
+          mkdir -p profile-stats
+          cp assets/github-stats.json assets/mission-record.svg assets/contribution-activity.svg profile-stats/
+      - name: Publish telemetry to separate branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: profile-stats
+          publish_dir: ./profile-stats
+          force_orphan: true
