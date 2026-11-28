@@ -37,7 +37,7 @@
 ### Contribution Trail 🐍
 
 <p align="center">
-  <img src="./dist/github-snake.svg" alt="GitHub contribution snake" />
+  <img src="https://raw.githubusercontent.com/pranjalisantani/pranjalisantani/output/github-snake.svg" alt="GitHub contribution snake" />
 </p>
 
 <br/>
