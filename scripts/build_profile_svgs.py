@@ -163,7 +163,7 @@ def build_mini_characters() -> str:
     ironman_frames, ironman_dur = kit.load_anim_frames("chibi_ironman_flames")
     drift_frames, drift_dur = kit.load_anim_frames("drift_king")
 
-    svg = [kit.svg_open(1120, 268)]
+    svg = [kit.svg_open(1120, 236)]
     svg.append("""<defs>
   <radialGradient id="floorCyan" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
@@ -179,18 +179,17 @@ def build_mini_characters() -> str:
   </radialGradient>
 </defs>""")
 
-    svg.append(f'<rect x="2" y="2" width="1116" height="264" rx="14" fill="{kit.C_BG_CARD}" stroke="#273244" stroke-width="1.4" stroke-dasharray="7 5"/>')
-    svg.append(f'<text x="560" y="34" class="mono" font-size="13" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}" text-anchor="middle">[ Mini characters ]</text>')
+    svg.append(f'<rect x="2" y="2" width="1116" height="232" rx="14" fill="{kit.C_BG_CARD}" stroke="#273244" stroke-width="1.4" stroke-dasharray="7 5"/>')
 
-    # Grounding radial aura under each transparent cutout (no rectangular boxes!)
-    svg.append('<ellipse cx="235" cy="222" rx="165" ry="22" fill="url(#floorCyan)"/>')
-    svg.append('<ellipse cx="560" cy="232" rx="86" ry="18" fill="url(#floorGold)"/>')
-    svg.append('<ellipse cx="882" cy="222" rx="165" ry="22" fill="url(#floorAmber)"/>')
+    # Grounding radial aura under each transparent cutout (no heading or rectangular boxes)
+    svg.append('<ellipse cx="235" cy="196" rx="165" ry="22" fill="url(#floorCyan)"/>')
+    svg.append('<ellipse cx="560" cy="206" rx="86" ry="18" fill="url(#floorGold)"/>')
+    svg.append('<ellipse cx="882" cy="196" rx="165" ry="22" fill="url(#floorAmber)"/>')
 
-    # Floating background-free transparent characters & cars
-    svg.append(kit.render_smil_frames(lambo_frames, lambo_dur, 40, 56, 390, 174, clip_id=None, aspect="xMidYMid meet"))
-    svg.append(kit.render_smil_frames(ironman_frames, ironman_dur, 464, 42, 192, 206, clip_id=None, aspect="xMidYMid meet"))
-    svg.append(kit.render_smil_frames(drift_frames, drift_dur, 686, 56, 392, 174, clip_id=None, aspect="xMidYMid meet"))
+    # Floating background-free transparent characters & cars centered vertically
+    svg.append(kit.render_smil_frames(lambo_frames, lambo_dur, 40, 31, 390, 174, clip_id=None, aspect="xMidYMid meet"))
+    svg.append(kit.render_smil_frames(ironman_frames, ironman_dur, 464, 15, 192, 206, clip_id=None, aspect="xMidYMid meet"))
+    svg.append(kit.render_smil_frames(drift_frames, drift_dur, 686, 31, 392, 174, clip_id=None, aspect="xMidYMid meet"))
 
     svg.append("</svg>")
     return "\n".join(svg)
