@@ -23,10 +23,10 @@
 <a href="https://github.com/pranjalisantani"><img src="./assets/missions-footer.svg" alt="Explore all repositories on GitHub @pranjalisantani" width="100%" /></a>
 
 <!-- 05 / GITHUB STATISTICS & ACHIEVEMENTS (AUTO-SYNCED) -->
-<img src="https://raw.githubusercontent.com/pranjalisantani/pranjalisantani/profile-stats/mission-record.svg" alt="Mission Record — Verified GitHub Intelligence, Language Matrix & Build Milestones" width="100%" />
+<img src="./assets/mission-record.svg" alt="Mission Record — Verified GitHub Intelligence, Language Matrix & Build Milestones" width="100%" />
 
 <!-- 06 / CONTRIBUTION ACTIVITY (AUTO-SYNCED) -->
-<img src="https://raw.githubusercontent.com/pranjalisantani/pranjalisantani/profile-stats/contribution-activity.svg" alt="Contribution Activity — 113 Verified Contributions" width="100%" />
+<img src="./assets/contribution-activity.svg" alt="Contribution Activity — 113 Verified Contributions" width="100%" />
 
 <!-- [ MINI CHARACTERS STRIP ] -->
 <img src="./assets/mini-characters.svg" alt="Mini Characters & Collectibles" width="100%" />

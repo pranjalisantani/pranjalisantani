@@ -1,19 +1,10 @@
 name: Sync GitHub Profile Telemetry
 
 on:
-  schedule:
-    - cron: "0 */12 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "scripts/sync_github_stats.py"
-      - "scripts/svg_kit.py"
-      - ".github/workflows/sync-profile-stats.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   sync:
@@ -33,10 +24,9 @@ jobs:
         run: |
           mkdir -p profile-stats
           cp assets/github-stats.json assets/mission-record.svg assets/contribution-activity.svg profile-stats/
-      - name: Publish telemetry to separate branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload telemetry SVGs as workflow artifact
+        uses: actions/upload-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: profile-stats
-          publish_dir: ./profile-stats
-          force_orphan: true
+          name: profile-stats-svgs
+          path: profile-stats/
+          retention-days: 7
