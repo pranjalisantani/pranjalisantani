@@ -1,10 +1,10 @@
 <div align="center">
 
 <!-- 01 / PROFILE INTRODUCTION -->
-<img src="./assets/hero-dossier.svg" alt="Pranjali Santani, a Computer Science student aspiring to become a software engineer and future technology leader. She thinks in systems and builds for people." width="100%" />
+<img src="./assets/hero-dossier.svg" alt="Pranjali Santani profile: builds software and intelligent experiences, with a focus on systems, products and thoughtful engineering." width="100%" />
 
 <!-- 02 / THE CURIOSITY FILE -->
-<img src="./assets/curiosity-file.svg" alt="Pranjali’s mindset: ask why before accepting how, think in systems, learn by building, and improve through feedback." width="100%" />
+<img src="./assets/curiosity-file.svg" alt="Pranjali’s engineering philosophy: understand problems, question assumptions, consider architecture and scalability, and design for impact." width="100%" />
 
 <!-- 03 / ARC REACTOR ARSENAL -->
 <img src="./assets/arc-reactor-arsenal.svg" alt="Arc Reactor Arsenal — 13 Technologies" width="100%" />
