@@ -111,19 +111,19 @@ def build_hero_dossier() -> str:
     svg.append(f'<text x="34" y="192" class="sans" font-size="46" font-weight="800" letter-spacing="1.2" fill="{kit.C_TEXT_PRIMARY}">PRANJALI SANTANI</text>')
     svg.append(f'<line x1="34" y1="212" x2="146" y2="212" stroke="{kit.C_RED}" stroke-width="3.5" class="laser-bar"/>')
 
-    svg.append(f'<text x="34" y="246" class="mono" font-size="14" font-weight="600" letter-spacing="1.2" fill="{kit.C_GOLD}">ASPIRING SYSTEMS ENGINEER &amp; TECHNOLOGY BUILDER</text>')
-    svg.append(f'<text x="34" y="284" class="sans" font-size="14.5" fill="{kit.C_TEXT_BODY}">Building strong foundations in software engineering, systems architecture,</text>')
-    svg.append(f'<text x="34" y="305" class="sans" font-size="14.5" fill="{kit.C_TEXT_BODY}">applied AI and computer science.</text>')
+    svg.append(f'<text x="34" y="246" class="mono" font-size="13.5" font-weight="600" letter-spacing="0.9" fill="{kit.C_GOLD}">ASPIRING SOFTWARE ENGINEER &amp; FUTURE TECHNOLOGY LEADER</text>')
+    svg.append(f'<text x="34" y="284" class="sans" font-size="14.5" fill="{kit.C_TEXT_BODY}">Computer Science student building foundations in software engineering,</text>')
+    svg.append(f'<text x="34" y="305" class="sans" font-size="14.5" fill="{kit.C_TEXT_BODY}">systems design and applied AI through hands-on projects.</text>')
 
     svg.append(f'<text x="34" y="338" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.3" fill="{kit.C_GOLD}">MISSION BRIEF</text>')
-    svg.append(f'<text x="34" y="360" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Driven to understand how complex systems work, build meaningful products</text>')
-    svg.append(f'<text x="34" y="381" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">and eventually lead technological innovation.</text>')
+    svg.append(f'<text x="34" y="360" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">I want to understand technology deeply, build products people value,</text>')
+    svg.append(f'<text x="34" y="381" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">and grow into a leader who helps teams turn ideas into impact.</text>')
 
     # Pills Row
     pills = [
-        ("SYSTEMS", 34, 102, kit.C_BORDER),
-        ("SOFTWARE", 146, 112, kit.C_BORDER),
-        ("APPLIED AI", 268, 118, kit.C_BORDER),
+        ("SOFTWARE", 34, 102, kit.C_BORDER),
+        ("SYSTEMS", 146, 112, kit.C_BORDER),
+        ("PRODUCTS", 268, 118, kit.C_BORDER),
     ]
     for label, px, pw, brd in pills:
         svg.append(f'<rect x="{px}" y="404" width="{pw}" height="34" rx="6" fill="{kit.C_BG_PANEL}" stroke="{brd}" stroke-width="1.2"/>')
@@ -132,10 +132,10 @@ def build_hero_dossier() -> str:
     # Status Pill with live pulsing indicator
     svg.append(f'<rect x="398" y="404" width="212" height="34" rx="6" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER_CYAN}" stroke-width="1.2"/>')
     svg.append(f'<circle cx="417" cy="421" r="3.8" fill="{kit.C_GOLD}" class="pulse-dot"/>')
-    svg.append(f'<text x="430" y="425" class="mono" font-size="11" font-weight="600" letter-spacing="0.9" fill="{kit.C_TEXT_PRIMARY}">LEARNING &amp; BUILDING</text>')
+    svg.append(f'<text x="430" y="425" class="mono" font-size="11" font-weight="600" letter-spacing="0.9" fill="{kit.C_TEXT_PRIMARY}">TECH LEADERSHIP</text>')
 
     # Bottom Mantra
-    svg.append(f'<text x="34" y="482" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="{kit.C_GOLD}">UNDERSTAND DEEPLY  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  BUILD BOLDLY  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  LEAD INNOVATION</text>')
+    svg.append(f'<text x="34" y="482" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="{kit.C_GOLD}">THINK DEEPLY  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  BUILD USEFULLY  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  LEAD WITH PURPOSE</text>')
 
     # Right Portrait Frame + Live Stark HUD Reticles & Reactor Pulses
     svg.append(f'<rect x="638" y="82" width="448" height="408" rx="11" fill="#070A10" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 5"/>')
@@ -209,8 +209,8 @@ def build_curiosity_file() -> str:
 
     svg.append(f'<rect x="2" y="2" width="1116" height="488" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
     svg.append(f'<text x="34" y="38" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">02 / THE CURIOSITY FILE</text>')
-    svg.append(f'<text x="34" y="76" class="sans" font-size="27" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Ever wondered what happens behind the screen</text>')
-    svg.append(f'<text x="34" y="110" class="sans" font-size="27" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">when everything just works?</text>')
+    svg.append(f'<text x="34" y="76" class="sans" font-size="27" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">I ask why before I accept how.</text>')
+    svg.append(f'<text x="34" y="110" class="sans" font-size="27" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Then I build to understand.</text>')
 
     # Left Artwork + Live Arc Reactor Glow, Eye Visor Gleam & Floating Sparks
     svg.append(f'<rect x="32" y="130" width="340" height="336" rx="13" fill="#05070C" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
@@ -223,16 +223,15 @@ def build_curiosity_file() -> str:
     svg.append('</g>')
 
     # Right Prose
-    svg.append(f'<text x="394" y="148" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">That question is what pulls me deeper into technology. I don&#39;t just want to use software. I want to</text>')
-    svg.append(f'<text x="394" y="169" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">understand the logic, architecture and decisions that make it work. From writing code to exploring</text>')
-    svg.append(f'<text x="394" y="190" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">intelligent systems, I&#39;m constantly connecting ideas, experimenting and building things that solve</text>')
-    svg.append(f'<text x="394" y="211" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">real problems.</text>')
+    svg.append(f'<text x="394" y="148" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">I like seeing the whole picture: how code, architecture and users</text>')
+    svg.append(f'<text x="394" y="169" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">fit together. I learn by testing ideas, solving problems,</text>')
+    svg.append(f'<text x="394" y="190" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">and improving what I build, one iteration at a time.</text>')
 
     # 3 Stacked Cards with animated left rail pulse
     cards = [
-        ("CURRENT MISSION", "Build strong CS foundations, strengthen software engineering skills, and turn ideas into useful projects.", 228, kit.C_CYAN, 0.0),
-        ("MY MINDSET", "Curiosity  •  Systems thinking  •  Creative problem-solving  •  Learning by building.", 292, kit.C_GOLD, 1.0),
-        ("NEXT FRONTIER", "System Design  •  Cloud Computing  •  Applied AI  •  Product Thinking.", 356, kit.C_EMERALD, 2.0),
+        ("CURRENT MISSION", "Grow as a software engineer, strengthen my CS foundations, and ship useful products.", 228, kit.C_CYAN, 0.0),
+        ("MY MINDSET", "Ask why  •  Think in systems  •  Learn by building  •  Improve with feedback.", 292, kit.C_GOLD, 1.0),
+        ("NEXT FRONTIER", "System design  •  Cloud computing  •  Applied AI  •  Product strategy.", 356, kit.C_EMERALD, 2.0),
     ]
     for title, desc, cy, accent, delay in cards:
         svg.append(f'<rect x="394" y="{cy}" width="692" height="54" rx="8" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
@@ -242,7 +241,7 @@ def build_curiosity_file() -> str:
 
     # Bottom Highlight Bar
     svg.append(f'<rect x="394" y="422" width="692" height="42" rx="8" fill="#181216" stroke="#7F1D1D" stroke-width="1.2"/>')
-    svg.append(f'<text x="414" y="448" class="mono" font-size="13" fill="{kit.C_GOLD}">Stay curious. Think in systems. <tspan font-weight="700" fill="{kit.C_TEXT_PRIMARY}">Build for people.</tspan></text>')
+    svg.append(f'<text x="414" y="448" class="mono" font-size="13" fill="{kit.C_GOLD}">Think beyond the feature. <tspan font-weight="700" fill="{kit.C_TEXT_PRIMARY}">Build for the people using it.</tspan></text>')
 
     svg.append("</svg>")
     return "\n".join(svg)
