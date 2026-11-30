@@ -182,36 +182,6 @@ def build_cosmic_lambo(w: int = 360) -> list[str]:
     return frames
 
 
-def build_chibi_ironman_flames(w: int = 165) -> list[str]:
-    base = load_cutout("chibi-ironman-flames", w, pad_frac=(0.14, 0.10, 0.14, 0.06))
-    bw, bh = base.size
-    frames = []
-    for f in range(NUM_FRAMES):
-        p = f / NUM_FRAMES
-        dy = int(round(-5.0 * abs(math.sin(p * 2 * math.pi))))
-        tilt = 2.6 * math.sin(p * 2 * math.pi)
-        canvas = transform_rgba(base, 1.0, 1.0 + 0.02 * math.cos(p * 4 * math.pi), tilt, dy)
-
-        sparks = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-        d = ImageDraw.Draw(sparks)
-        rng = np.random.default_rng(77)
-        for _ in range(14):
-            sx = 0.15 + rng.random() * 0.7
-            t = (0.55 + rng.random() * 0.4 - p * 0.75) % 1.0
-            px = int((sx + 0.03 * math.sin(p * 2 * math.pi + sx * 10)) * bw)
-            py = int(t * bh)
-            r = 2
-            a = int(210 * math.sin(t * math.pi))
-            d.ellipse([px - r, py - r, px + r, py + r], fill=(253, 224, 71, max(0, a)))
-        canvas = Image.alpha_composite(canvas, sparks)
-
-        glow = 0.5 + 0.45 * math.sin(p * 2 * math.pi)
-        canvas = add_glow_orb(canvas, 0.49, 0.655 + dy / bh, 0.09, (56, 189, 248), glow)
-        canvas = add_glow_orb(canvas, 0.77, 0.665 + dy / bh, 0.12, (0, 229, 255), glow)
-        frames.append(encode_png_rgba(canvas))
-    return frames
-
-
 def build_drift_king(w: int = 350) -> list[str]:
     base = load_cutout("drift-king", w, pad_frac=(0.10, 0.10, 0.03, 0.06))
     bw, bh = base.size
@@ -255,37 +225,6 @@ def build_green_charger(w: int = 340) -> list[str]:
     return frames
 
 
-def build_gold_lambo(w: int = 270) -> list[str]:
-    base = load_cutout("gold-lambo", w, pad_frac=(0.03, 0.08, 0.03, 0.06))
-    bw, bh = base.size
-    frames = []
-    for f in range(NUM_FRAMES):
-        p = f / NUM_FRAMES
-        arr = np.array(base)
-        angle = p * 2.0 * math.pi
-        arr = spin_elliptical_wheel(arr, 0.65, 0.63, 0.064, 0.22, angle)
-        arr = spin_elliptical_wheel(arr, 0.915, 0.59, 0.04, 0.19, angle)
-        dy = int(round(1.2 * math.sin(p * 4 * math.pi)))
-        im = transform_rgba(Image.fromarray(arr, "RGBA"), 1.0, 1.0, 0.0, dy)
-
-        # Falling subtle golden rain sparkles
-        rain = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-        d = ImageDraw.Draw(rain)
-        rng = np.random.default_rng(19)
-        for _ in range(18):
-            rx = rng.random()
-            t = (rng.random() + p) % 1.0
-            x_px = int((rx - t * 0.08) * bw) % bw
-            y_px = int(t * bh)
-            d.line([(x_px, y_px), (x_px - 3, y_px + 10)], fill=(253, 230, 138, 125), width=1)
-        im = Image.alpha_composite(im, rain)
-        hl_i = 0.5 + 0.45 * math.sin(p * 2 * math.pi)
-        im = add_glow_orb(im, 0.48, 0.47 + dy / bh, 0.12, (254, 243, 199), hl_i)
-        im = add_glow_orb(im, 0.075, 0.53 + dy / bh, 0.10, (254, 243, 199), hl_i * 0.9)
-        frames.append(encode_png_rgba(im))
-    return frames
-
-
 def build_bmw_halo(w: int = 290) -> list[str]:
     base = load_cutout("bmw-halo", w, pad_frac=(0.03, 0.06, 0.03, 0.05))
     bw, bh = base.size
@@ -304,36 +243,6 @@ def build_bmw_halo(w: int = 290) -> list[str]:
         im = add_glow_orb(im, 0.525, 0.45 + dy / bh, 0.13, (192, 132, 252), violet_i)
         im = add_glow_orb(im, 0.52, 0.49 + dy / bh, 0.12, (0, 229, 255), cyan_i)
         frames.append(encode_png_rgba(im))
-    return frames
-
-
-def build_chibi_spiderman(w: int = 138) -> list[str]:
-    # Generous left-top transparent pad so silk web shoots cleanly beyond silhouette
-    base = load_cutout("chibi-spiderman", w, pad_frac=(0.24, 0.08, 0.06, 0.06))
-    bw, bh = base.size
-    frames = []
-    for f in range(NUM_FRAMES):
-        p = f / NUM_FRAMES
-        dy = int(round(-4.5 * abs(math.sin(p * 2 * math.pi))))
-        tilt = 2.4 * math.sin(p * 2 * math.pi)
-        scale_y = 1.0 + 0.02 * math.cos(p * 4 * math.pi)
-        canvas = transform_rgba(base, 1.0, scale_y, tilt, dy)
-
-        web_ov = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-        d = ImageDraw.Draw(web_ov)
-        shoot = 0.08 + 0.22 * max(0.0, math.sin(p * 2 * math.pi))
-        # Hand on padded image sits around (0.28, 0.55)
-        hx, hy = int(0.26 * bw), int((0.55 + dy / bh) * bh)
-        tx = max(3, int((0.26 - shoot) * bw))
-        ty = max(3, int((0.55 - shoot * 0.65) * bh))
-        d.line([(hx, hy), (tx, ty)], fill=(224, 242, 254, 225), width=2)
-        d.ellipse([tx - 3, ty - 3, tx + 3, ty + 3], fill=(56, 189, 248, 240))
-        canvas = Image.alpha_composite(canvas, web_ov)
-
-        eye_i = 0.28 + 0.35 * max(0.0, math.sin(p * 2 * math.pi))
-        canvas = add_glow_orb(canvas, 0.485, 0.368 + dy / bh, 0.07, (240, 249, 255), eye_i)
-        canvas = add_glow_orb(canvas, 0.769, 0.368 + dy / bh, 0.07, (240, 249, 255), eye_i)
-        frames.append(encode_png_rgba(canvas))
     return frames
 
 
@@ -420,12 +329,9 @@ def save_contact_sheet(name: str, b64_list: list[str]):
 def main():
     builders = {
         "cosmic_lambo": (build_cosmic_lambo, 2.8),
-        "chibi_ironman_flames": (build_chibi_ironman_flames, 2.2),
         "drift_king": (build_drift_king, 2.4),
         "green_charger": (build_green_charger, 2.6),
-        "gold_lambo": (build_gold_lambo, 2.4),
         "bmw_halo": (build_bmw_halo, 2.6),
-        "chibi_spiderman": (build_chibi_spiderman, 2.2),
         "chibi_ironman_embers": (build_chibi_ironman_embers, 2.2),
         "repulsor_beam": (build_repulsor_beam_frames, 2.2),
     }

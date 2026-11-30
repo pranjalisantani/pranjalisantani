@@ -22,14 +22,14 @@
 
 <a href="https://github.com/pranjalisantani"><img src="./assets/missions-footer.svg" alt="Explore all repositories on GitHub @pranjalisantani" width="100%" /></a>
 
-<!-- 05 / GITHUB STATISTICS & ACHIEVEMENTS (AUTO-SYNCED) -->
+<!-- 05 / GITHUB STATISTICS & ACHIEVEMENTS -->
 <img src="./assets/mission-record.svg" alt="Mission Record — Verified GitHub Intelligence, Language Matrix & Build Milestones" width="100%" />
 
-<!-- 06 / CONTRIBUTION ACTIVITY (AUTO-SYNCED) -->
-<img src="./assets/contribution-activity.svg" alt="Contribution Activity — 113 Verified Contributions" width="100%" />
+<!-- 06 / CONTRIBUTION ACTIVITY -->
+<img src="./assets/contribution-activity.svg" alt="Contribution Activity — Verified GitHub Heatmap, Streak Telemetry & Output Metrics" width="100%" />
 
-<!-- [ MINI CHARACTERS STRIP ] -->
-<img src="./assets/mini-characters.svg" alt="Mini Characters & Collectibles" width="100%" />
+<!-- [ ANIMATED AUTOMOTIVE SHOWCASE ] -->
+<img src="./assets/mini-characters.svg" alt="Animated Automotive Showcase" width="100%" />
 
 <!-- 07 / CONTACT · COLLABORATION -->
 <img src="./assets/contact-header.svg" alt="Contact & Collaboration — Let's build something extraordinary" width="100%" />

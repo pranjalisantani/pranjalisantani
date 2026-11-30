@@ -160,18 +160,13 @@ def build_hero_dossier() -> str:
 
 def build_mini_characters() -> str:
     lambo_frames, lambo_dur = kit.load_anim_frames("cosmic_lambo")
-    ironman_frames, ironman_dur = kit.load_anim_frames("chibi_ironman_flames")
     drift_frames, drift_dur = kit.load_anim_frames("drift_king")
 
-    svg = [kit.svg_open(1120, 236)]
+    svg = [kit.svg_open(1120, 214)]
     svg.append("""<defs>
   <radialGradient id="floorCyan" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
     <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="floorGold" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#D4A853" stop-opacity="0.28"/>
-    <stop offset="100%" stop-color="#D4A853" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="floorAmber" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.24"/>
@@ -179,17 +174,15 @@ def build_mini_characters() -> str:
   </radialGradient>
 </defs>""")
 
-    svg.append(f'<rect x="2" y="2" width="1116" height="232" rx="14" fill="{kit.C_BG_CARD}" stroke="#273244" stroke-width="1.4" stroke-dasharray="7 5"/>')
+    svg.append(f'<rect x="2" y="2" width="1116" height="210" rx="14" fill="{kit.C_BG_CARD}" stroke="#273244" stroke-width="1.4" stroke-dasharray="7 5"/>')
 
-    # Grounding radial aura under each transparent cutout (no heading or rectangular boxes)
-    svg.append('<ellipse cx="235" cy="196" rx="165" ry="22" fill="url(#floorCyan)"/>')
-    svg.append('<ellipse cx="560" cy="206" rx="86" ry="18" fill="url(#floorGold)"/>')
-    svg.append('<ellipse cx="882" cy="196" rx="165" ry="22" fill="url(#floorAmber)"/>')
+    # Symmetrical grounding radial auras for the two preserved cars
+    svg.append('<ellipse cx="308" cy="178" rx="185" ry="20" fill="url(#floorCyan)"/>')
+    svg.append('<ellipse cx="812" cy="178" rx="185" ry="20" fill="url(#floorAmber)"/>')
 
-    # Floating background-free transparent characters & cars centered vertically
-    svg.append(kit.render_smil_frames(lambo_frames, lambo_dur, 40, 31, 390, 174, clip_id=None, aspect="xMidYMid meet"))
-    svg.append(kit.render_smil_frames(ironman_frames, ironman_dur, 464, 15, 192, 206, clip_id=None, aspect="xMidYMid meet"))
-    svg.append(kit.render_smil_frames(drift_frames, drift_dur, 686, 31, 392, 174, clip_id=None, aspect="xMidYMid meet"))
+    # Floating background-free transparent cars balanced symmetrically around x=560
+    svg.append(kit.render_smil_frames(lambo_frames, lambo_dur, 90, 26, 436, 152, clip_id=None, aspect="xMidYMid meet"))
+    svg.append(kit.render_smil_frames(drift_frames, drift_dur, 594, 20, 436, 162, clip_id=None, aspect="xMidYMid meet"))
 
     svg.append("</svg>")
     return "\n".join(svg)
@@ -223,8 +216,8 @@ def build_curiosity_file() -> str:
     svg.append('</g>')
 
     # Right Prose
-    svg.append(f'<text x="394" y="148" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">Great technology isn't just about making something work.</text>')
-    svg.append(f'<text x="394" y="169" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">It's about understanding the problem, questioning</text>')
+    svg.append(f'<text x="394" y="148" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">Great technology isn\'t just about making something work.</text>')
+    svg.append(f'<text x="394" y="169" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">It\'s about understanding the problem, questioning</text>')
     svg.append(f'<text x="394" y="190" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">assumptions, and making thoughtful decisions at every layer.</text>')
 
     # 3 Stacked Cards with animated left rail pulse

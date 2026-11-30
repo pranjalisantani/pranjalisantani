@@ -15,14 +15,11 @@ UPLOAD_DIR = r"C:\Users\pranjali\.gemini\antigravity\brain\e6cec74f-6125-497f-bc
 ART_SPECS = [
     ("media_1795799036056_e65b366c.jpg", "hero-iron-woman.jpg", (0.0, 0.0, 1.0, 1.0), 640, 86),
     ("media_1795799031790_357c9b00.jpg", "cosmic-lambo.jpg", (0.0, 0.055, 0.92, 0.935), 600, 86),
-    ("media_1795799124625_0a5982aa.jpg", "chibi-ironman-flames.jpg", (0.015, 0.015, 0.985, 0.962), 480, 86),
     ("media_1795799045895_6d288df1.jpg", "drift-king.jpg", (0.0, 0.0, 1.0, 1.0), 600, 86),
     ("media_1795799027906_f62eccd4.jpg", "curiosity-duo.jpg", (0.0, 0.0, 1.0, 1.0), 600, 86),
     ("media_1795799042371_4c307321.jpg", "repulsor-beam.jpg", (0.0, 0.0, 1.0, 1.0), 640, 86),
     ("media_1795799116959_83001635.jpg", "green-charger.jpg", (0.0, 0.03, 1.0, 0.98), 520, 86),
     ("media_1795799023785_aa312efa.jpg", "lanyard-badge.jpg", (0.0, 0.0, 1.0, 1.0), 640, 88),
-    ("media_1795799122227_83ca7dd7.jpg", "gold-lambo.jpg", (0.0, 0.0, 1.0, 1.0), 500, 86),
-    ("media_1795799127043_a835d39d.jpg", "chibi-spiderman.jpg", (0.015, 0.02, 0.985, 0.985), 440, 86),
     ("media_1795799119999_92d2f889.jpg", "bmw-halo.jpg", (0.0, 0.0, 1.0, 1.0), 500, 86),
     ("media_1795799039006_ffdf736b.jpg", "contact-globe.jpg", (0.0, 0.0, 1.0, 1.0), 620, 86),
     ("media_1795799129594_df6bd08f.jpg", "chibi-ironman-embers.jpg", (0.012, 0.03, 0.988, 0.99), 440, 86),
@@ -35,8 +32,8 @@ for src_name, out_name, (fl, ft, fr, fb), max_d, q in ART_SPECS:
     cropped.thumbnail((max_d, max_d), Image.Resampling.LANCZOS)
     dest = os.path.join(ART_OUT, out_name)
     cropped.save(dest, format="JPEG", quality=q, optimize=True)
-    # Save comparison copy for cosmic_lambo, chibi_ironman_flames, chibi_spiderman, chibi_ironman_embers
-    if out_name in ("cosmic-lambo.jpg", "chibi-ironman-flames.jpg", "chibi-spiderman.jpg", "chibi-ironman-embers.jpg"):
+    # Save comparison copy for cosmic_lambo and chibi_ironman_embers
+    if out_name in ("cosmic-lambo.jpg", "chibi-ironman-embers.jpg"):
         cropped.save(os.path.join(CHECK_OUT, out_name))
     print(f"Prepared {out_name:26s}: {cropped.size}, {os.path.getsize(dest)} bytes")
 

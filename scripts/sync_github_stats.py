@@ -266,7 +266,6 @@ def level_color(level: int) -> str:
 
 def build_mission_record_svg(stats: dict) -> str:
     lanyard_uri = kit.b64_artwork("lanyard-badge.jpg")
-    lambo_frames, lambo_dur = kit.load_anim_frames("gold_lambo")
 
     repos_n = stats["public_repos"]
     stars_n = stats["total_stars"]
@@ -302,7 +301,7 @@ def build_mission_record_svg(stats: dict) -> str:
   }
 """
 
-    svg = [kit.svg_open(1120, 640, extra_css)]
+    svg = [kit.svg_open(1120, 610, extra_css)]
     svg.append("""<defs>
   <clipPath id="clipBadge"><rect x="44" y="138" width="284" height="442" rx="16"/></clipPath>
   <linearGradient id="foilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -317,7 +316,7 @@ def build_mission_record_svg(stats: dict) -> str:
   </linearGradient>
 </defs>""")
 
-    # Card background (leave clean margin so overlapping lambo sits proudly on corner)
+    # Card background
     svg.append(f'<rect x="2" y="2" width="1116" height="606" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
 
     # Header
@@ -414,15 +413,11 @@ def build_mission_record_svg(stats: dict) -> str:
         svg.append(f'<text x="394" y="{my}" class="mono" font-size="12" fill="{kit.C_TEXT_MUTED}">{kit.esc(ms["date_label"])}</text>')
         svg.append(f'<text x="530" y="{my}" class="sans" font-size="12.5" font-weight="700" letter-spacing="0.4" fill="{kit.C_TEXT_PRIMARY}">{kit.esc(ms["title"])}</text>')
 
-    # Overlapping Background-Free Animated Black/Gold Lamborghini accent on bottom-right corner
-    svg.append(kit.render_smil_frames(lambo_frames, lambo_dur, 836, 502, 266, 132, clip_id=None, aspect="xMidYMid meet"))
-
     svg.append("</svg>")
     return "\n".join(svg)
 
 
 def build_contribution_activity_svg(stats: dict) -> str:
-    spidey_frames, spidey_dur = kit.load_anim_frames("chibi_spiderman")
     c = stats["contributions"]
     days = c["days"]
 
@@ -435,31 +430,28 @@ def build_contribution_activity_svg(stats: dict) -> str:
     50% { opacity: 1; }
   }
 """
-    svg = [kit.svg_open(1120, 540, extra_css)]
+    svg = [kit.svg_open(1120, 502, extra_css)]
 
-    # Main outer card shifted slightly down on top-right edge for Chibi Spider-Man overlap like Figma
-    svg.append(f'<rect x="2" y="40" width="1116" height="496" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
+    # Main outer card aligned cleanly with standard section top padding
+    svg.append(f'<rect x="2" y="2" width="1116" height="498" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
 
     # Header
-    svg.append(f'<text x="34" y="76" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">06 / CONTRIBUTION ACTIVITY</text>')
-    svg.append(f'<text x="34" y="114" class="sans" font-size="30" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Every commit, part of the story.</text>')
-    svg.append(f'<text x="34" y="140" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Every experiment, challenge and breakthrough adds to the journey.</text>')
-
-    # Background-free Animated Chibi Spider-Man crouching freely on top-right corner
-    svg.append(kit.render_smil_frames(spidey_frames, spidey_dur, 916, 0, 168, 168, clip_id=None, aspect="xMidYMid meet"))
+    svg.append(f'<text x="34" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">06 / CONTRIBUTION ACTIVITY</text>')
+    svg.append(f'<text x="34" y="76" class="sans" font-size="30" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Every commit, part of the story.</text>')
+    svg.append(f'<text x="34" y="102" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Every experiment, challenge and breakthrough adds to the journey.</text>')
 
     # Left Card: Full 52-week Heatmap
-    svg.append(f'<rect x="34" y="166" width="698" height="248" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
-    svg.append(f'<text x="56" y="194" class="mono" font-size="12" font-weight="700" fill="{kit.C_CYAN}">GITHUB / @{kit.esc(stats["username"])}</text>')
-    svg.append(f'<circle cx="59" cy="212" r="3.5" fill="{kit.C_EMERALD}" class="pulse-dot"/>')
-    svg.append(f'<text x="69" y="216" class="mono" font-size="10" letter-spacing="0.8" fill="{kit.C_EMERALD}">LIVE SYNC / VERIFIED</text>')
+    svg.append(f'<rect x="34" y="128" width="698" height="248" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
+    svg.append(f'<text x="56" y="156" class="mono" font-size="12" font-weight="700" fill="{kit.C_CYAN}">GITHUB / @{kit.esc(stats["username"])}</text>')
+    svg.append(f'<circle cx="59" cy="174" r="3.5" fill="{kit.C_EMERALD}" class="pulse-dot"/>')
+    svg.append(f'<text x="69" y="178" class="mono" font-size="10" letter-spacing="0.8" fill="{kit.C_EMERALD}">VERIFIED GITHUB SNAPSHOT</text>')
 
     year_span = f'{c["date_start"][:4]}-{c["date_end"][:4]}'
-    svg.append(f'<rect x="614" y="178" width="96" height="24" rx="5" fill="{kit.C_BG_TILE}" stroke="{kit.C_BORDER}" stroke-width="1"/>')
-    svg.append(f'<text x="662" y="194" class="mono" font-size="11" fill="{kit.C_TEXT_BODY}" text-anchor="middle">{year_span}</text>')
+    svg.append(f'<rect x="614" y="140" width="96" height="24" rx="5" fill="{kit.C_BG_TILE}" stroke="{kit.C_BORDER}" stroke-width="1"/>')
+    svg.append(f'<text x="662" y="156" class="mono" font-size="11" fill="{kit.C_TEXT_BODY}" text-anchor="middle">{year_span}</text>')
 
     # Month labels + Weekday labels + 53x7 Grid
-    grid_x0, grid_y0 = 88, 250
+    grid_x0, grid_y0 = 88, 212
     cell_sz, gap = 9.5, 2.2
     step = cell_sz + gap
 
@@ -480,7 +472,7 @@ def build_contribution_activity_svg(stats: dict) -> str:
             dt_obj = datetime.date.fromisoformat(d["date"])
             m_lbl = dt_obj.strftime("%b")
             if row == 0 and m_lbl != last_month and col <= 50 and (col - last_label_col >= 3):
-                svg.append(f'<text x="{grid_x0 + col * step:.1f}" y="240" class="mono" font-size="10" fill="{kit.C_TEXT_DIM}">{m_lbl}</text>')
+                svg.append(f'<text x="{grid_x0 + col * step:.1f}" y="202" class="mono" font-size="10" fill="{kit.C_TEXT_DIM}">{m_lbl}</text>')
                 last_label_col = col
             last_month = m_lbl if row == 0 else last_month
 
@@ -490,30 +482,30 @@ def build_contribution_activity_svg(stats: dict) -> str:
             cls_attr = f' class="pulse-cell" style="animation-delay:{(col % 8) * 0.25:.2f}s"' if d["level"] >= 2 else ""
             svg.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" fill="{fill_c}"{cls_attr}/>')
 
-    svg.append(f'<text x="56" y="394" class="mono" font-size="10" letter-spacing="0.8" fill="{kit.C_TEXT_DIM}">GENUINE TRAIL ({kit.esc(c["date_start"])} TO {kit.esc(c["date_end"])})</text>')
-    svg.append(f'<text x="568" y="394" class="mono" font-size="10" fill="{kit.C_TEXT_DIM}">Less</text>')
+    svg.append(f'<text x="56" y="356" class="mono" font-size="10" letter-spacing="0.8" fill="{kit.C_TEXT_DIM}">GENUINE TRAIL ({kit.esc(c["date_start"])} TO {kit.esc(c["date_end"])})</text>')
+    svg.append(f'<text x="568" y="356" class="mono" font-size="10" fill="{kit.C_TEXT_DIM}">Less</text>')
     for lvl in range(5):
         lx = 600 + lvl * 14
-        svg.append(f'<rect x="{lx}" y="385" width="10" height="10" rx="2" fill="{level_color(lvl)}"/>')
-    svg.append(f'<text x="676" y="394" class="mono" font-size="10" fill="{kit.C_TEXT_DIM}">More</text>')
+        svg.append(f'<rect x="{lx}" y="347" width="10" height="10" rx="2" fill="{level_color(lvl)}"/>')
+    svg.append(f'<text x="676" y="356" class="mono" font-size="10" fill="{kit.C_TEXT_DIM}">More</text>')
 
     # Right Card: Peak & Latest Activity Telemetry (adapted cleanly for static GitHub README)
-    svg.append(f'<rect x="748" y="166" width="338" height="248" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
-    svg.append(f'<text x="770" y="194" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="{kit.C_GOLD}">DAY / ACTIVITY TELEMETRY</text>')
+    svg.append(f'<rect x="748" y="128" width="338" height="248" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
+    svg.append(f'<text x="770" y="156" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="{kit.C_GOLD}">DAY / ACTIVITY TELEMETRY</text>')
 
     latest = c["latest_day"]
-    svg.append(f'<text x="770" y="232" class="mono" font-size="23" font-weight="700" fill="{kit.C_TEXT_PRIMARY}">{kit.esc(latest["date"])}</text>')
-    svg.append(f'<text x="770" y="254" class="mono" font-size="11" fill="{kit.C_CYAN}">LATEST COMMIT DAY · {latest["count"]} CONTRIBUTION</text>')
-    svg.append(f'<line x1="770" y1="270" x2="1064" y2="270" stroke="{kit.C_BORDER}" stroke-width="1"/>')
+    svg.append(f'<text x="770" y="194" class="mono" font-size="23" font-weight="700" fill="{kit.C_TEXT_PRIMARY}">{kit.esc(latest["date"])}</text>')
+    svg.append(f'<text x="770" y="216" class="mono" font-size="11" fill="{kit.C_CYAN}">LATEST COMMIT DAY · {latest["count"]} CONTRIBUTION</text>')
+    svg.append(f'<line x1="770" y1="232" x2="1064" y2="232" stroke="{kit.C_BORDER}" stroke-width="1"/>')
 
-    svg.append(f'<text x="770" y="294" class="mono" font-size="10.5" font-weight="600" letter-spacing="1" fill="{kit.C_TEXT_MUTED}">PEAK OUTPUT DAYS</text>')
+    svg.append(f'<text x="770" y="256" class="mono" font-size="10.5" font-weight="600" letter-spacing="1" fill="{kit.C_TEXT_MUTED}">PEAK OUTPUT DAYS</text>')
     for idx, pd in enumerate(c["peak_days"][:3]):
-        py = 318 + idx * 24
+        py = 280 + idx * 24
         svg.append(f'<circle cx="775" cy="{py-4}" r="3" fill="{kit.C_CYAN_BRIGHT}"/>')
         svg.append(f'<text x="788" y="{py}" class="mono" font-size="12" fill="{kit.C_TEXT_BODY}">{kit.esc(pd["date"])}</text>')
         svg.append(f'<text x="1064" y="{py}" class="mono" font-size="12" font-weight="700" fill="{kit.C_CYAN}" text-anchor="end">{pd["count"]:02d} commits</text>')
 
-    svg.append(f'<text x="770" y="396" class="mono" font-size="9.5" fill="{kit.C_TEXT_DIM}">AUTO-SYNCED VIA GITHUB ACTIONS</text>')
+    svg.append(f'<text x="770" y="358" class="mono" font-size="9.5" fill="{kit.C_TEXT_DIM}">MANUALLY REFRESHED</text>')
 
     # Bottom 3 KPI Cards
     kpis = [
@@ -522,21 +514,31 @@ def build_contribution_activity_svg(stats: dict) -> str:
         ("ACTIVE DAYS", "◷", c["active_days"], "DAYS WITH COMMITS", 750),
     ]
     for title, icon, val, sub, kx in kpis:
-        svg.append(f'<rect x="{kx}" y="428" width="336" height="90" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
-        svg.append(f'<text x="{kx+20}" y="454" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{kit.C_TEXT_MUTED}">{title}</text>')
-        svg.append(f'<text x="{kx+314}" y="458" class="mono" font-size="16" font-weight="700" fill="{kit.C_GOLD}" text-anchor="end">{icon}</text>')
-        svg.append(kit.smil_discrete_counter(kx + 20, 496, val, pad=2 if val < 100 else 3, dur=2.1, fill=kit.C_CYAN, font_size=30))
-        svg.append(f'<text x="{kx+314}" y="494" class="mono" font-size="9.5" fill="{kit.C_TEXT_DIM}" text-anchor="end">{kit.esc(sub)}</text>')
+        svg.append(f'<rect x="{kx}" y="390" width="336" height="90" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
+        svg.append(f'<text x="{kx+20}" y="416" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{kit.C_TEXT_MUTED}">{title}</text>')
+        svg.append(f'<text x="{kx+314}" y="420" class="mono" font-size="16" font-weight="700" fill="{kit.C_GOLD}" text-anchor="end">{icon}</text>')
+        svg.append(kit.smil_discrete_counter(kx + 20, 458, val, pad=2 if val < 100 else 3, dur=2.1, fill=kit.C_CYAN, font_size=30))
+        svg.append(f'<text x="{kx+314}" y="456" class="mono" font-size="9.5" fill="{kit.C_TEXT_DIM}" text-anchor="end">{kit.esc(sub)}</text>')
 
     svg.append("</svg>")
     return "\n".join(svg)
 
 
 def main():
-    stats = gather_github_data(USERNAME)
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Sync GitHub telemetry or regenerate SVGs from cached stats.")
+    parser.add_argument("--from-cache", action="store_true", help="Read assets/github-stats.json instead of querying GitHub.")
+    args, _ = parser.parse_known_args()
+
     stats_path = os.path.join(kit.ASSETS_DIR, "github-stats.json")
-    with open(stats_path, "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2)
+    if args.from_cache:
+        with open(stats_path, "r", encoding="utf-8") as f:
+            stats = json.load(f)
+    else:
+        stats = gather_github_data(USERNAME)
+        with open(stats_path, "w", encoding="utf-8") as f:
+            json.dump(stats, f, indent=2)
 
     rec_svg = build_mission_record_svg(stats)
     rec_path = os.path.join(kit.ASSETS_DIR, "mission-record.svg")
