@@ -158,36 +158,6 @@ def build_hero_dossier() -> str:
     return "\n".join(svg)
 
 
-def build_mini_characters() -> str:
-    lambo_frames, lambo_dur = kit.load_anim_frames("cosmic_lambo")
-    drift_frames, drift_dur = kit.load_anim_frames("drift_king")
-
-    svg = [kit.svg_open(1120, 214)]
-    svg.append("""<defs>
-  <radialGradient id="floorCyan" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
-    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="floorAmber" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.24"/>
-    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-  </radialGradient>
-</defs>""")
-
-    svg.append(f'<rect x="2" y="2" width="1116" height="210" rx="14" fill="{kit.C_BG_CARD}" stroke="#273244" stroke-width="1.4" stroke-dasharray="7 5"/>')
-
-    # Symmetrical grounding radial auras for the two preserved cars
-    svg.append('<ellipse cx="308" cy="178" rx="185" ry="20" fill="url(#floorCyan)"/>')
-    svg.append('<ellipse cx="812" cy="178" rx="185" ry="20" fill="url(#floorAmber)"/>')
-
-    # Floating background-free transparent cars balanced symmetrically around x=560
-    svg.append(kit.render_smil_frames(lambo_frames, lambo_dur, 90, 26, 436, 152, clip_id=None, aspect="xMidYMid meet"))
-    svg.append(kit.render_smil_frames(drift_frames, drift_dur, 594, 20, 436, 162, clip_id=None, aspect="xMidYMid meet"))
-
-    svg.append("</svg>")
-    return "\n".join(svg)
-
-
 def build_curiosity_file() -> str:
     duo = kit.b64_artwork("curiosity-duo.jpg")
     lambo_frames, lambo_dur = kit.load_anim_frames("cosmic_lambo")
@@ -566,7 +536,6 @@ def write_svg(name: str, content: str):
 
 def main():
     write_svg("hero-dossier.svg", build_hero_dossier())
-    write_svg("mini-characters.svg", build_mini_characters())
     write_svg("curiosity-file.svg", build_curiosity_file())
     write_svg("arc-reactor-arsenal.svg", build_arc_reactor_arsenal())
     write_svg("missions-header.svg", build_missions_header())

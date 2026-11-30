@@ -28,9 +28,6 @@
 <!-- 06 / CONTRIBUTION ACTIVITY -->
 <img src="./assets/contribution-activity.svg" alt="Contribution Activity — Verified GitHub Heatmap, Streak Telemetry & Output Metrics" width="100%" />
 
-<!-- [ ANIMATED AUTOMOTIVE SHOWCASE ] -->
-<img src="./assets/mini-characters.svg" alt="Animated Automotive Showcase" width="100%" />
-
 <!-- 07 / CONTACT · COLLABORATION -->
 <img src="./assets/contact-header.svg" alt="Contact & Collaboration — Let's build something extraordinary" width="100%" />
 
