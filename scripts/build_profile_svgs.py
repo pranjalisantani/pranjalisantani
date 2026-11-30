@@ -190,6 +190,7 @@ def build_mini_characters() -> str:
 
 def build_curiosity_file() -> str:
     duo = kit.b64_artwork("curiosity-duo.jpg")
+    lambo_frames, lambo_dur = kit.load_anim_frames("cosmic_lambo")
     svg = [kit.svg_open(1120, 492)]
     svg.append("""<defs>
   <clipPath id="clipDuo"><rect x="34" y="132" width="336" height="332" rx="12"/></clipPath>
@@ -198,12 +199,20 @@ def build_curiosity_file() -> str:
     <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.45"/>
     <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="floorCosmic" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+  </radialGradient>
 </defs>""")
 
     svg.append(f'<rect x="2" y="2" width="1116" height="488" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
     svg.append(f'<text x="34" y="38" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">02 / THE CURIOSITY FILE</text>')
     svg.append(f'<text x="34" y="76" class="sans" font-size="27" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">The interesting work starts</text>')
     svg.append(f'<text x="34" y="110" class="sans" font-size="27" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">beneath the surface.</text>')
+
+    # Top-right animated Cosmic Lamborghini accent integrated cleanly in header area
+    svg.append('<ellipse cx="940" cy="113" rx="116" ry="12" fill="url(#floorCosmic)"/>')
+    svg.append(kit.render_smil_frames(lambo_frames, lambo_dur, 792, 18, 294, 102, clip_id=None, aspect="xMidYMid meet"))
 
     # Left Artwork + Live Arc Reactor Glow, Eye Visor Gleam & Floating Sparks
     svg.append(f'<rect x="32" y="130" width="340" height="336" rx="13" fill="#05070C" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')

@@ -420,6 +420,7 @@ def build_mission_record_svg(stats: dict) -> str:
 def build_contribution_activity_svg(stats: dict) -> str:
     c = stats["contributions"]
     days = c["days"]
+    drift_frames, drift_dur = kit.load_anim_frames("drift_king")
 
     extra_css = """
   .pulse-cell {
@@ -431,6 +432,12 @@ def build_contribution_activity_svg(stats: dict) -> str:
   }
 """
     svg = [kit.svg_open(1120, 502, extra_css)]
+    svg.append("""<defs>
+  <radialGradient id="floorAmber" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+  </radialGradient>
+</defs>""")
 
     # Main outer card aligned cleanly with standard section top padding
     svg.append(f'<rect x="2" y="2" width="1116" height="498" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
@@ -439,6 +446,10 @@ def build_contribution_activity_svg(stats: dict) -> str:
     svg.append(f'<text x="34" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">06 / CONTRIBUTION ACTIVITY</text>')
     svg.append(f'<text x="34" y="76" class="sans" font-size="30" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Every commit, part of the story.</text>')
     svg.append(f'<text x="34" y="102" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Every experiment, challenge and breakthrough adds to the journey.</text>')
+
+    # Top-right animated Drift King sports car accent in header area above Telemetry panel
+    svg.append('<ellipse cx="936" cy="113" rx="122" ry="12" fill="url(#floorAmber)"/>')
+    svg.append(kit.render_smil_frames(drift_frames, drift_dur, 780, 10, 304, 113, clip_id=None, aspect="xMidYMid meet"))
 
     # Left Card: Full 52-week Heatmap
     svg.append(f'<rect x="34" y="128" width="698" height="248" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
