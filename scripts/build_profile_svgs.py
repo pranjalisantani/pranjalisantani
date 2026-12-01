@@ -621,10 +621,6 @@ def main():
         "btn-contact-linkedin.svg",
         build_contact_button("in", "LINKEDIN", "OPEN CHANNEL", "Pranjali Santani", "↗", kit.C_CYAN),
     )
-    write_svg(
-        "btn-contact-portfolio.svg",
-        build_contact_button("://", "PORTFOLIO / SOCIAL", "COMING SOON · NO LINK", "PORTFOLIO IN DEVELOPMENT", "…", kit.C_TEXT_MUTED),
-    )
     write_svg("contact-footer.svg", build_contact_footer())
 
     # Also build Sections 05 & 06 via live GitHub sync

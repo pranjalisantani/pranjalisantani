@@ -22,7 +22,7 @@
 
 <a href="https://github.com/pranjalisantani"><img src="./assets/btn-contact-github.svg" alt="GitHub — github.com/pranjalisantani" width="49%" /></a><a href="mailto:pranjalisantani5@gmail.com"><img src="./assets/btn-contact-email.svg" alt="Email — pranjalisantani5@gmail.com" width="49%" /></a>
 
-<a href="https://www.linkedin.com/in/pranjali-santani-cse"><img src="./assets/btn-contact-linkedin.svg" alt="LinkedIn — Pranjali Santani" width="49%" /></a><img src="./assets/btn-contact-portfolio.svg" alt="Portfolio / Social — Coming Soon" width="49%" />
+<a href="https://www.linkedin.com/in/pranjali-santani-cse"><img src="./assets/btn-contact-linkedin.svg" alt="LinkedIn — Pranjali Santani" width="49%" /></a>
 
 <img src="./assets/contact-footer.svg" alt="Think Beyond Limits. Engineer What's Next." width="100%" />
 
