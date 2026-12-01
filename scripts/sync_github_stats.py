@@ -320,7 +320,7 @@ def build_mission_record_svg(stats: dict) -> str:
     svg.append(f'<rect x="2" y="2" width="1116" height="606" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
 
     # Header
-    svg.append(f'<text x="34" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">05 / GITHUB STATISTICS &amp; ACHIEVEMENTS</text>')
+    svg.append(f'<text x="34" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">04 / GITHUB STATISTICS &amp; ACHIEVEMENTS</text>')
     svg.append(f'<text x="34" y="74" class="sans" font-size="30" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Mission record</text>')
     svg.append(f'<text x="34" y="98" class="mono" font-size="11" letter-spacing="1.4" fill="{kit.C_TEXT_MUTED}">STARK INDUSTRIES / GITHUB INTELLIGENCE</text>')
 
@@ -443,9 +443,9 @@ def build_contribution_activity_svg(stats: dict) -> str:
     svg.append(f'<rect x="2" y="2" width="1116" height="498" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
 
     # Header
-    svg.append(f'<text x="34" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">06 / CONTRIBUTION ACTIVITY</text>')
+    svg.append(f'<text x="34" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">05 / CONTRIBUTION ACTIVITY</text>')
     svg.append(f'<text x="34" y="76" class="sans" font-size="30" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Every commit, part of the story.</text>')
-    svg.append(f'<text x="34" y="102" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Every experiment, challenge and breakthrough adds to the journey.</text>')
+    svg.append(f'<text x="34" y="102" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Every contribution counts.</text>')
 
     # Top-right animated Drift King sports car accent in header area above Telemetry panel
     svg.append('<ellipse cx="936" cy="113" rx="122" ry="12" fill="url(#floorAmber)"/>')

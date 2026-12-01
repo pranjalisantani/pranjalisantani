@@ -111,13 +111,11 @@ def build_hero_dossier() -> str:
     svg.append(f'<text x="34" y="192" class="sans" font-size="46" font-weight="800" letter-spacing="1.2" fill="{kit.C_TEXT_PRIMARY}">PRANJALI SANTANI</text>')
     svg.append(f'<line x1="34" y1="212" x2="146" y2="212" stroke="{kit.C_RED}" stroke-width="3.5" class="laser-bar"/>')
 
-    svg.append(f'<text x="34" y="246" class="mono" font-size="13.5" font-weight="600" letter-spacing="0.9" fill="{kit.C_GOLD}">Engineering with purpose. Thinking beyond the interface.</text>')
-    svg.append(f'<text x="34" y="284" class="sans" font-size="14.5" fill="{kit.C_TEXT_BODY}">I build software and intelligent experiences,</text>')
-    svg.append(f'<text x="34" y="305" class="sans" font-size="14.5" fill="{kit.C_TEXT_BODY}">turning complex ideas into practical, meaningful products.</text>')
+    svg.append(f'<text x="34" y="250" class="mono" font-size="13.5" font-weight="600" letter-spacing="0.9" fill="{kit.C_GOLD}">Engineering with purpose. Thinking beyond the interface.</text>')
+    svg.append(f'<text x="34" y="292" class="sans" font-size="14.5" fill="{kit.C_TEXT_BODY}">I build software that turns complex ideas into meaningful products.</text>')
 
-    svg.append(f'<text x="34" y="338" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.3" fill="{kit.C_GOLD}">PRODUCT PHILOSOPHY</text>')
-    svg.append(f'<text x="34" y="360" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">From system architecture to user experience, I care</text>')
-    svg.append(f'<text x="34" y="381" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">about how decisions shape products people value.</text>')
+    svg.append(f'<text x="34" y="336" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.3" fill="{kit.C_GOLD}">PRODUCT PHILOSOPHY</text>')
+    svg.append(f'<text x="34" y="360" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">From architecture to experience, every decision matters.</text>')
 
     # Pills Row
     pills = [
@@ -126,16 +124,16 @@ def build_hero_dossier() -> str:
         ("PRODUCTS", 268, 118, kit.C_BORDER),
     ]
     for label, px, pw, brd in pills:
-        svg.append(f'<rect x="{px}" y="404" width="{pw}" height="34" rx="6" fill="{kit.C_BG_PANEL}" stroke="{brd}" stroke-width="1.2"/>')
-        svg.append(f'<text x="{px + pw/2:.1f}" y="425" class="mono" font-size="11" font-weight="600" letter-spacing="1" fill="{kit.C_TEXT_BODY}" text-anchor="middle">{label}</text>')
+        svg.append(f'<rect x="{px}" y="400" width="{pw}" height="34" rx="6" fill="{kit.C_BG_PANEL}" stroke="{brd}" stroke-width="1.2"/>')
+        svg.append(f'<text x="{px + pw/2:.1f}" y="421" class="mono" font-size="11" font-weight="600" letter-spacing="1" fill="{kit.C_TEXT_BODY}" text-anchor="middle">{label}</text>')
 
     # Status Pill with live pulsing indicator
-    svg.append(f'<rect x="398" y="404" width="212" height="34" rx="6" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER_CYAN}" stroke-width="1.2"/>')
-    svg.append(f'<circle cx="417" cy="421" r="3.8" fill="{kit.C_GOLD}" class="pulse-dot"/>')
-    svg.append(f'<text x="430" y="425" class="mono" font-size="11" font-weight="600" letter-spacing="0.9" fill="{kit.C_TEXT_PRIMARY}">AI EXPLORATION</text>')
+    svg.append(f'<rect x="398" y="400" width="212" height="34" rx="6" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER_CYAN}" stroke-width="1.2"/>')
+    svg.append(f'<circle cx="417" cy="417" r="3.8" fill="{kit.C_GOLD}" class="pulse-dot"/>')
+    svg.append(f'<text x="430" y="421" class="mono" font-size="11" font-weight="600" letter-spacing="0.9" fill="{kit.C_TEXT_PRIMARY}">AI EXPLORATION</text>')
 
     # Bottom Mantra
-    svg.append(f'<text x="34" y="482" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="{kit.C_GOLD}">THINK IN SYSTEMS  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  BUILD WITH INTENT  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  DESIGN FOR IMPACT</text>')
+    svg.append(f'<text x="34" y="478" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="{kit.C_GOLD}">THINK IN SYSTEMS  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  BUILD WITH INTENT  <tspan fill="{kit.C_CYAN}" class="pulse-glow">→</tspan>  DESIGN FOR IMPACT</text>')
 
     # Right Portrait Frame + Live Stark HUD Reticles & Reactor Pulses
     svg.append(f'<rect x="638" y="82" width="448" height="408" rx="11" fill="#070A10" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 5"/>')
@@ -195,25 +193,23 @@ def build_curiosity_file() -> str:
     svg.append('</g>')
 
     # Right Prose
-    svg.append(f'<text x="394" y="148" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">Great technology isn\'t just about making something work.</text>')
-    svg.append(f'<text x="394" y="169" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">It\'s about understanding the problem, questioning</text>')
-    svg.append(f'<text x="394" y="190" class="sans" font-size="13.5" fill="{kit.C_TEXT_BODY}">assumptions, and making thoughtful decisions at every layer.</text>')
+    svg.append(f'<text x="394" y="156" class="sans" font-size="14" fill="{kit.C_TEXT_BODY}">Great technology begins with understanding the problem, not just solving it.</text>')
 
     # 3 Stacked Cards with animated left rail pulse
     cards = [
-        ("HOW I APPROACH PROBLEMS", "Understand before building • Question assumptions • Think beyond quick fixes.", 228, kit.C_CYAN, 0.0),
-        ("ENGINEERING PRINCIPLES", "Clarity • Thoughtful trade-offs • Usefulness over complexity • User impact.", 292, kit.C_GOLD, 1.0),
-        ("AREAS OF EXPLORATION", "System architecture • Applied AI • Cloud computing • Product strategy • Engineering leadership.", 356, kit.C_EMERALD, 2.0),
+        ("HOW I APPROACH PROBLEMS", "Understand · Question · Rethink.", 186, kit.C_CYAN, 0.0),
+        ("ENGINEERING PRINCIPLES", "Clarity · Trade-offs · Simplicity · Impact.", 262, kit.C_GOLD, 1.0),
+        ("AREAS OF EXPLORATION", "System architecture • Applied AI • Cloud computing • Product strategy • Engineering leadership.", 338, kit.C_EMERALD, 2.0),
     ]
     for title, desc, cy, accent, delay in cards:
-        svg.append(f'<rect x="394" y="{cy}" width="692" height="54" rx="8" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
-        svg.append(f'<rect x="394" y="{cy+8}" width="3" height="38" rx="1.5" fill="{accent}" class="pulse-glow" style="animation-delay:{delay}s"/>')
-        svg.append(f'<text x="414" y="{cy+22}" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{kit.C_GOLD}">{title}</text>')
-        svg.append(f'<text x="414" y="{cy+42}" class="sans" font-size="13" fill="{kit.C_TEXT_BODY}">{kit.esc(desc)}</text>')
+        svg.append(f'<rect x="394" y="{cy}" width="692" height="62" rx="8" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
+        svg.append(f'<rect x="394" y="{cy+9}" width="3" height="44" rx="1.5" fill="{accent}" class="pulse-glow" style="animation-delay:{delay}s"/>')
+        svg.append(f'<text x="414" y="{cy+24}" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{kit.C_GOLD}">{title}</text>')
+        svg.append(f'<text x="414" y="{cy+46}" class="sans" font-size="13" fill="{kit.C_TEXT_BODY}">{kit.esc(desc)}</text>')
 
     # Bottom Highlight Bar
-    svg.append(f'<rect x="394" y="422" width="692" height="42" rx="8" fill="#181216" stroke="#7F1D1D" stroke-width="1.2"/>')
-    svg.append(f'<text x="414" y="448" class="mono" font-size="13" fill="{kit.C_GOLD}">MAKE COMPLEXITY USEFUL. <tspan font-weight="700" fill="{kit.C_TEXT_PRIMARY}">MAKE IDEAS MATTER.</tspan></text>')
+    svg.append(f'<rect x="394" y="416" width="692" height="48" rx="8" fill="#181216" stroke="#7F1D1D" stroke-width="1.2"/>')
+    svg.append(f'<text x="414" y="445" class="mono" font-size="13" fill="{kit.C_GOLD}">MAKE COMPLEXITY USEFUL. <tspan font-weight="700" fill="{kit.C_TEXT_PRIMARY}">MAKE IDEAS MATTER.</tspan></text>')
 
     svg.append("</svg>")
     return "\n".join(svg)
@@ -450,9 +446,9 @@ def build_contact_header() -> str:
     svg.append(f'<rect x="2" y="34" width="1116" height="440" rx="14" fill="{kit.C_BG_CARD}" stroke="{kit.C_BORDER}" stroke-width="1.5"/>')
 
     # Header Left
-    svg.append(f'<text x="34" y="72" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">07 / CONTACT · COLLABORATION</text>')
+    svg.append(f'<text x="34" y="72" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="{kit.C_GOLD}">06 / CONTACT · COLLABORATION</text>')
     svg.append(f'<text x="34" y="108" class="sans" font-size="30" font-weight="800" fill="{kit.C_TEXT_PRIMARY}">Let&#39;s build something extraordinary.</text>')
-    svg.append(f'<text x="34" y="132" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Have an interesting idea? Let&#39;s turn curiosity into something real.</text>')
+    svg.append(f'<text x="34" y="132" class="sans" font-size="14" fill="{kit.C_TEXT_MUTED}">Have an idea? Let&#39;s build it.</text>')
 
     # Background-free transparent BMW Halo floating on top-right corner
     svg.append(kit.render_smil_frames(bmw_frames, bmw_dur, 774, 0, 314, 152, clip_id=None, aspect="xMidYMid meet"))
@@ -484,13 +480,13 @@ def build_contact_header() -> str:
     svg.append(f'<rect x="{rx}" y="246" width="644" height="126" rx="10" fill="{kit.C_BG_PANEL}" stroke="{kit.C_BORDER}" stroke-width="1.2"/>')
     svg.append(f'<rect x="{rx}" y="264" width="3.5" height="90" rx="1.7" fill="{kit.C_CYAN}" class="pulse-glow"/>')
     svg.append(f'<text x="{rx+22}" y="284" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="{kit.C_CYAN}">AVAILABLE FOR THE NEXT CHAPTER</text>')
-    svg.append(f'<text x="{rx+22}" y="314" class="sans" font-size="15" font-weight="500" fill="{kit.C_TEXT_PRIMARY}">Open to learning, meaningful collaborations and building impactful technology.</text>')
+    svg.append(f'<text x="{rx+22}" y="314" class="sans" font-size="15" font-weight="500" fill="{kit.C_TEXT_PRIMARY}">Open to learning, collaboration and building.</text>')
     svg.append(f'<text x="{rx+22}" y="346" class="mono" font-size="11" fill="{kit.C_TEXT_MUTED}">BASE: NAGPUR, INDIA  ·  STATUS: ACTIVE DUTY  ·  CHANNELS BELOW ↓</text>')
 
     # Clean direct status bar bottom-right
     svg.append(f'<rect x="{rx}" y="394" width="644" height="58" rx="8" fill="#09111B" stroke="{kit.C_BORDER_CYAN}" stroke-opacity="0.55" stroke-width="1"/>')
     svg.append(f'<circle cx="{rx+20}" cy="423" r="4" fill="{kit.C_EMERALD}" class="pulse-dot"/>')
-    svg.append(f'<text x="{rx+34}" y="427" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="{kit.C_TEXT_BODY}">CLICKABLE UPLINK CHANNELS: GITHUB · EMAIL · LINKEDIN · PORTFOLIO STATUS</text>')
+    svg.append(f'<text x="{rx+34}" y="427" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="{kit.C_TEXT_BODY}">CLICKABLE UPLINK CHANNELS: GITHUB · EMAIL · LINKEDIN</text>')
 
     svg.append("</svg>")
     return "\n".join(svg)
